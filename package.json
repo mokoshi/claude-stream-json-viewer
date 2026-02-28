@@ -3,10 +3,15 @@
   "version": "0.1.0",
   "type": "module",
   "bin": {
-    "csvw": "./bin/csvw.ts"
+    "csvw": "./dist/csvw.js"
   },
+  "files": [
+    "dist"
+  ],
   "scripts": {
     "dev": "bun run src/index.ts",
+    "build": "bun build src/index.ts --outfile dist/csvw.js --target node && printf '#!/usr/bin/env node\\n' | cat - dist/csvw.js > dist/csvw.tmp && mv dist/csvw.tmp dist/csvw.js && chmod +x dist/csvw.js",
+    "prepack": "bun run build",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
