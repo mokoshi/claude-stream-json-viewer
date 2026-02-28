@@ -1,0 +1,21 @@
+{
+  "name": "claude-stream-json-viewer",
+  "version": "0.1.0",
+  "type": "module",
+  "bin": {
+    "csvw": "./bin/csvw.ts"
+  },
+  "scripts": {
+    "dev": "bun run src/index.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "chalk": "^5.4.1",
+    "yargs": "^17.7.2"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@types/yargs": "^17.0.33",
+    "typescript": "^5.7.0"
+  }
+}
